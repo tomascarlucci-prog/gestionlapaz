@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Barbería La Paz - Nano System</title>
+  <meta name="theme-color" content="#7c3aed" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Barbería La Paz" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Banner superior Nano System -->
+  <header class="brand-banner">
+    <span class="brand-name">⚡ NANO SYSTEM</span>
+    <button id="btnInstall" class="btn-install hidden" type="button">📲 Instalar App</button>
+  </header>
+
+  <main class="container">
+    <!-- Título de la Barbería -->
+    <section class="shop-header">
+      <div class="shop-title-row">
+        <img src="icon.png" alt="Logo Barbería La Paz" class="shop-logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>BARBERÍA LA PAZ</h1>
+          <p class="subtitle">Control de Caja y Cortes</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selector de Fecha / Calendario -->
+    <section class="card date-card">
+      <div class="date-controls">
+        <button id="btnPrevDay" class="btn-nav" type="button" title="Día anterior">◀</button>
+        <div class="date-picker-wrapper">
+          <label for="datePicker">Fecha seleccionada:</label>
+          <input type="date" id="datePicker" />
+        </div>
+        <button id="btnNextDay" class="btn-nav" type="button" title="Día siguiente">▶</button>
+      </div>
+      <div class="date-actions">
+        <button id="btnToday" class="btn-today" type="button">Ir a Hoy</button>
+        <span id="selectedDateLabel" class="date-text"></span>
+      </div>
+    </section>
+
+    <!-- Resumen del Día -->
+    <section class="summary-grid">
+      <div class="summary-box total-day">
+        <span class="box-label">TOTAL DEL DÍA</span>
+        <strong id="dayTotal" class="box-amount">$0</strong>
+        <small id="dayCount">0 cortes</small>
+      </div>
+      <div class="summary-box cash-box">
+        <span class="box-label">💵 EFECTIVO (DÍA)</span>
+        <strong id="dayCash" class="box-amount">$0</strong>
+      </div>
+      <div class="summary-box transfer-box">
+        <span class="box-label">📲 TRANSFERENCIA (DÍA)</span>
+        <strong id="dayTransfer" class="box-amount">$0</strong>
+      </div>
+    </section>
+
+    <!-- Resumen Total del Mes -->
+    <section class="card month-card">
+      <div class="month-header">
+        <div>
+          <span class="month-label">TOTAL ACUMULADO DEL MES</span>
+          <h2 id="monthNameTitle">Mes Actual</h2>
+        </div>
+        <strong id="monthTotal" class="month-amount">$0</strong>
+      </div>
+      <div class="month-breakdown">
+        <span>💵 Efectivo mes: <b id="monthCash">$0</b></span>
+        <span>📲 Transf. mes: <b id="monthTransfer">$0</b></span>
+        <span>✂️ Cortes mes: <b id="monthCount">0</b></span>
+      </div>
+    </section>
+
+    <!-- Formulario para cargar un corte / ingreso -->
+    <section class="card form-card">
+      <h3>Registrar Cobro</h3>
+      <form id="paymentForm">
+        <div class="form-row">
+          <div class="input-group">
+            <label for="amountInput">Monto ($)</label>
+            <input type="number" id="amountInput" inputmode="numeric" placeholder="Ej: 8000" min="1" step="any" required />
+          </div>
+          <div class="input-group">
+            <label for="noteInput">Detalle / Corte (opcional)</label>
+            <input type="text" id="noteInput" placeholder="Ej: Corte + Barba" maxlength="40" />
+          </div>
+        </div>
+
+        <label class="method-title">Método de pago:</label>
+        <div class="method-selector">
+          <label class="method-option">
+            <input type="radio" name="paymentMethod" value="efectivo" checked />
+            <span class="method-btn cash-opt">💵 Efectivo</span>
+          </label>
+          <label class="method-option">
+            <input type="radio" name="paymentMethod" value="transferencia" />
+            <span class="method-btn transfer-opt">📲 Transferencia</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-submit">+ Cargar Ingreso</button>
+      </form>
+    </section>
+
+    <!-- Listado de movimientos del día -->
+    <section class="card list-card">
+      <div class="list-header">
+        <h3>Movimientos del Día</h3>
+        <span id="listBadge" class="badge">0 registros</span>
+      </div>
+      <ul id="transactionsList" class="transactions-list">
+        <!-- Se llena automáticamente con JS -->
+      </ul>
+    </section>
+
+    <!-- Respaldo de seguridad (Exportar / Importar JSON) -->
+    <section class="card backup-card">
+      <h4>Copia de Seguridad (Celular)</h4>
+      <p>Los datos se guardan en este teléfono. Descargá un respaldo cada tanto por seguridad.</p>
+      <div class="backup-buttons">
+        <button id="btnExport" type="button" class="btn-secondary">⬇️ Guardar Respaldo</button>
+        <label for="importFile" class="btn-secondary file-label">⬆️ Restaurar Respaldo</label>
+        <input type="file" id="importFile" accept=".json" class="hidden" />
+      </div>
+    </section>
+  </main>
+
+ <footer class="footer">
+    Desarrollado por <strong>Nano System</strong> • 100% Offline
+  </footer>
+
+  <!-- Cartel de instalación para iPhone (Safari) -->
+  <div id="iosModal" class="ios-modal hidden">
+    <div class="ios-modal-content">
+      <div class="ios-modal-header">
+        <h3>📲 Instalar en iPhone</h3>
+        <button id="btnCloseIosModal" type="button" class="btn-close-modal">✕</button>
+      </div>
+      <p>Para guardar <strong>Barbería La Paz</strong> en tu pantalla de inicio y usarla sin internet:</p>
+      <ol class="ios-steps">
+        <li>Abrí esta página desde el navegador <strong>Safari</strong>.</li>
+        <li>Tocá el botón <strong>Compartir</strong> (el cuadradito con la flecha hacia arriba <span class="ios-icon">⬆️</span> en la barra inferior).</li>
+        <li>Deslizá hacia abajo y elegí <strong>"Agregar a inicio"</strong>.</li>
+        <li>Tocá <strong>"Agregar"</strong> arriba a la derecha y listo.</li>
+      </ol>
+      <button id="btnOkIosModal" type="button" class="btn-submit">Entendido</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+ 

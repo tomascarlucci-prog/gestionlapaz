@@ -1,0 +1,24 @@
+{
+  "name": "Barbería La Paz - Nano System",
+  "short_name": "Barbería La Paz",
+  "description": "Sistema offline de gestión de cortes y caja diaria - Nano System",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1117",
+  "theme_color": "#7c3aed",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
